@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>손세영 - Portfolio</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0b1120; --panel: #111a2e; --line: #1f2b45;
+      --text: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8;
+    }
+    :root[data-theme="light"] {
+      --bg: #f8fafc; --panel: #ffffff; --line: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --accent: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+      transition: background 0.2s, color 0.2s;
+    }
+    a { color: inherit; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* 상단 바 */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .topbar .container {
+      display: flex; justify-content: space-between; align-items: center; height: 60px;
+    }
+    .logo { font-family: monospace; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+    .icon-btn {
+      background: var(--panel); color: var(--text);
+      border: 1px solid var(--line); border-radius: 8px;
+      width: 38px; height: 38px; font-size: 18px; cursor: pointer;
+    }
+
+    /* 소개 */
+    .hero { padding: 88px 0 72px; }
+    .eyebrow { font-family: monospace; font-size: 13px; color: var(--accent); letter-spacing: 1px; }
+    .hero h1 { font-size: 48px; margin: 12px 0 14px; }
+    .hero .sub { font-size: 18px; color: var(--muted); max-width: 620px; }
+    .btn {
+      display: inline-block; margin-top: 28px;
+      border: 1px solid var(--line); color: var(--text);
+      padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 프로젝트 */
+    section.projects { padding: 64px 0; border-top: 1px solid var(--line); }
+    section.projects h2 { font-size: 26px; margin-bottom: 20px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 14px; font-size: 14px; cursor: pointer;
+    }
+    .filter.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    .list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; padding: 24px; display: flex; flex-direction: column;
+    }
+    .card .meta { font-family: monospace; font-size: 12px; color: var(--accent); }
+    .card h3 { font-size: 20px; margin: 6px 0 4px; }
+    .card .role { font-size: 14px; color: var(--muted); }
+    .card p { font-size: 15px; color: var(--muted); margin-top: 10px; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-family: monospace; font-size: 12px; color: var(--accent);
+      border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+    }
+    .card .link {
+      margin-top: 16px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .card .link:hover { text-decoration: underline; }
+
+    footer {
+      padding: 32px 0 48px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 14px; text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <span class="logo">SY · PORTFOLIO</span>
+      <button id="theme" class="icon-btn" aria-label="테마 전환">☾</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Student Developer</div>
+      <h1>손세영</h1>
+      <p class="sub">[여기에 본인을 소개하는 한두 문장을 적으세요.]</p>
+      <a class="btn" href="https://github.com/seeyeongson" target="_blank" rel="noopener">GitHub 프로필 ↗</a>
+    </div>
+  </section>
+
+  <section class="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div id="filters" class="filters"></div>
+      <div id="list" class="list"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 손세영 · GitHub Pages로 제작
+    </div>
+  </footer>
+
+  <script>
+    // ===== 프로젝트 목록: 새 프로젝트는 아래 배열에 항목만 추가하세요 =====
+    const projects = [
+      {
+        title: "모닝 브리핑 봇",
+        year: "2026",
+        lang: "Python",
+        role: "팀장 · 개발 환경·자동화",
+        desc: "날씨와 마감 일정을 모아 AI 브리핑을 만들고, Discord로 매일 아침 전송하는 봇입니다.",
+        tags: ["Gemini", "GitHub Actions", "Discord"],
+        link: "https://github.com/seeyeongson/ced_goodmornye"
+      }
+      // 새 프로젝트 예시
+      // , {
+      //   title: "프로젝트 이름",
+      //   year: "2027",
+      //   lang: "JavaScript",
+      //   role: "맡은 역할",
+      //   desc: "한두 문장 소개",
+      //   tags: ["React", "Firebase"],
+      //   link: "https://github.com/아이디/저장소"
+      // }
+    ];
+
+    // ===== 언어 필터 =====
+    let selected = "전체";
+    const langs = ["전체", ...new Set(projects.map(p => p.lang))];
+
+    function renderFilters() {
+      const box = document.getElementById("filters");
+      box.innerHTML = langs.map(l =>
+        `<button class="filter ${l === selected ? "active" : ""}" data-lang="${l}">${l}</button>`
+      ).join("");
+      box.querySelectorAll(".filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selected = btn.dataset.lang;
+          renderFilters();
+          renderList();
+        });
+      });
+    }
+
+    function renderList() {
+      const items = selected === "전체" ? projects : projects.filter(p => p.lang === selected);
+      document.getElementById("list").innerHTML = items.map(p => `
+        <article class="card">
+          <div class="meta">${p.year} · ${p.lang}</div>
+          <h3>${p.title}</h3>
+          <div class="role">${p.role}</div>
+          <p>${p.desc}</p>
+          <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <a class="link" href="${p.link}" target="_blank" rel="noopener">저장소 보기 →</a>
+        </article>
+      `).join("");
+    }
+
+    // ===== 테마 전환 =====
+    const themeBtn = document.getElementById("theme");
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      themeBtn.textContent = next === "dark" ? "☾" : "☀";
+    });
+
+    renderFilters();
+    renderList();
+  </script>
+
+</body>
+</html>
